@@ -1,0 +1,93 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "DM Serif Display", Georgia, serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-strong: var(--primary-strong);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-highlight-strong: var(--highlight-strong);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-overlay: var(--overlay);
+  --shadow-soft: var(--shadow-soft);
+  --shadow-lifted: var(--shadow-lifted);
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: oklch(0.985 0.018 85);
+  --foreground: oklch(0.24 0.035 145);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.24 0.035 145);
+  --primary: oklch(0.44 0.13 148);
+  --primary-foreground: oklch(0.99 0.008 88);
+  --primary-strong: oklch(0.34 0.105 148);
+  --secondary: oklch(0.95 0.035 121);
+  --secondary-foreground: oklch(0.34 0.105 148);
+  --muted: oklch(0.96 0.018 85);
+  --muted-foreground: oklch(0.48 0.035 145);
+  --accent: oklch(0.93 0.075 92);
+  --accent-foreground: oklch(0.28 0.07 142);
+  --highlight: oklch(0.73 0.17 72);
+  --highlight-foreground: oklch(0.22 0.045 58);
+  --highlight-strong: oklch(0.68 0.18 61);
+  --border: oklch(0.88 0.035 108);
+  --input: oklch(0.91 0.025 103);
+  --ring: oklch(0.56 0.14 145);
+  --success: oklch(0.53 0.15 145);
+  --success-foreground: oklch(0.99 0.008 88);
+  --overlay: oklch(0.18 0.04 145 / 70%);
+  --shadow-soft: 0 12px 35px -18px oklch(0.25 0.06 145 / 28%);
+  --shadow-lifted: 0 22px 50px -20px oklch(0.25 0.06 145 / 38%);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-sans); letter-spacing: 0; }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: 0; }
+  button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+  ::selection { background: var(--accent); color: var(--accent-foreground); }
+}
+
+@utility page-shell { width: min(100% - 2rem, 76rem); margin-inline: auto; }
+@utility section-space { padding-block: clamp(4.5rem, 8vw, 7.5rem); }
+@utility shadow-soft { box-shadow: var(--shadow-soft); }
+@utility shadow-lifted { box-shadow: var(--shadow-lifted); }
+@utility text-balance { text-wrap: balance; }
+@utility reveal { animation: reveal 0.7s ease-out both; }
+@utility reveal-late { animation: reveal 0.7s 0.18s ease-out both; }
+@utility float-soft { animation: float-soft 6s ease-in-out infinite; }
+@utility pulse-soft { animation: pulse-soft 2.4s ease-in-out infinite; }
+
+@keyframes reveal { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes float-soft { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-10px) rotate(1deg); } }
+@keyframes pulse-soft { 0%, 100% { box-shadow: 0 0 0 0 oklch(0.53 0.15 145 / 25%); } 50% { box-shadow: 0 0 0 10px oklch(0.53 0.15 145 / 0%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
